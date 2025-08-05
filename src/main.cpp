@@ -43,32 +43,7 @@ void handleRoot() {
   html += "</form></body></html>";
   server.send(200, "text/html", html);
 }
-/*void handleConnect() {
-  sta_ssid = server.arg("ssid");
-  sta_password = server.arg("pass");
 
-  WiFi.begin(sta_ssid.c_str(), sta_password.c_str());
-
-  int tries = 0;
-  while (WiFi.status() != WL_CONNECTED && tries < 20) {
-    delay(500);
-    Serial.print(".");
-    tries++;
-  }
-
-  if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\nConnected!");
-    connectionStatus = "success";
-  } else {
-    Serial.println("\nFailed to connect");
-    connectionStatus = "fail";
-  }
-
-  // Redirect user to the /status page
-  server.sendHeader("Location", "/status", true);
-  server.send(302, "text/plain", "");
-}
-*/
 void handleConnect() {
   sta_ssid = server.arg("ssid");
   sta_password = server.arg("pass");
@@ -79,7 +54,7 @@ void handleConnect() {
   WiFi.begin(sta_ssid.c_str(), sta_password.c_str());
 
   int tries = 0;
-  while (WiFi.status() != WL_CONNECTED && tries < 20) {
+  while (WiFi.status() != WL_CONNECTED && tries < 50) {
     delay(500);
     Serial.print(".");
     tries++;
@@ -110,6 +85,12 @@ void handleStatus() {
     String html = "<h3>✅ Connected to " + sta_ssid + " successfully!</h3>";
     html += "<br>Your ESP32 IP is: " + WiFi.localIP().toString();
     server.send(200, "text/html", html);
+
+
+    delay(2000);  // Wait for 2 seconds before redirecting   
+     // ✅ Disable Access Point mode after successful connection
+    WiFi.softAPdisconnect(true);
+    Serial.println("Access Point disabled.");
   } else if (connectionStatus == "fail") {
     server.send(200, "text/html", "<h3>❌ Failed to connect. Try again.</h3>");
   } else {
