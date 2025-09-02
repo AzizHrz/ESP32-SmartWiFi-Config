@@ -60,6 +60,7 @@ void OOP_ESP32_AP_STA::_handleRoot() {
             <title>ESP32 WiFi Configuration</title>
             <style>
                 body { font-family: Arial, sans-serif; margin: 40px; }
+                .center-svg { display: flex; justify-content: center; margin: 30px 0; }
                 form { background: #f0f0f0; padding: 20px; border-radius: 5px; }
                 input[type="text"], input[type="password"] { 
                     width: 200px; padding: 8px; margin: 5px 0; 
@@ -71,6 +72,9 @@ void OOP_ESP32_AP_STA::_handleRoot() {
             </style>
         </head>
         <body>
+            <div class='center-svg'>
+                <img src="/logo.svg" alt="Logo" width="80" height="80" />
+            </div>
             <h2>WiFi Configuration</h2>
             <form action='/connect' method='GET'>
                 SSID: <input type='text' name='ssid' required><br>
@@ -104,10 +108,10 @@ void OOP_ESP32_AP_STA::_handleConnect() {
             </style>
         </head>
         <body>
-            <h3>Connecting to <strong>)" + _sta_ssid + R"(</strong>...</h3>
             <div class='center-svg'>
                 <img src="/logo.svg" alt="Logo" width="80" height="80" />
             </div>
+            <h3>Connecting to <strong>)" + _sta_ssid + R"(</strong>...</h3>
             <p style='text-align:center;'>Please wait...</p>
         </body>
         </html>
@@ -120,23 +124,27 @@ void OOP_ESP32_AP_STA::_handleStatus() {
     _processWiFiConnection();
 
     String html = "<html><head>";
-    
+    html += "<style>.center-svg { display: flex; justify-content: center; margin: 30px 0; }</style>";
     if (_wifiState == CONNECTED) {
         html += "<meta http-equiv='refresh' content='3;url=/tokenUser'>";
         html += "</head><body>";
+        html += "<div class='center-svg'><img src='/logo.svg' alt='Logo' width='80' height='80' /></div>";
         html += "<h3>✅ Connected to " + _sta_ssid + " successfully!</h3>";
         html += "<p>Your ESP32 IP: " + WiFi.localIP().toString() + "</p>";
         html += "<p>Redirecting to token page...</p>";
     } 
     else if (_wifiState == FAILED) {
-        html += "</head><body><h3>❌ Failed to connect. Try again.</h3>";
+        html += "</head><body>";
+        html += "<div class='center-svg'><img src='/logo.svg' alt='Logo' width='80' height='80' /></div>";
+        html += "<h3>❌ Failed to connect. Try again.</h3>";
         html += "<p><a href='/'>Go back</a></p>";
     } 
     else {
         html += "<meta http-equiv='refresh' content='2;url=/status'>";
-        html += "</head><body><h3>⌛ Still trying to connect...</h3>";
+        html += "</head><body>";
+        html += "<div class='center-svg'><img src='/logo.svg' alt='Logo' width='80' height='80' /></div>";
+        html += "<h3>⌛ Still trying to connect...</h3>";
     }
-
     html += "</body></html>";
     ESP32APserver.send(200, "text/html", html);
 }
@@ -148,7 +156,23 @@ void OOP_ESP32_AP_STA::_handleStatus() {
 // Add a new handler in your server setup
 void OOP_ESP32_AP_STA::_handleDone() {
     _tokenGeted = "done";
-    ESP32APserver.send(200, "text/plain", "✅ Token received and saved. You can close this page.");
+    String html = R"(
+        <html>
+        <head>
+            <title>Done</title>
+            <style>
+                .center-svg { display: flex; justify-content: center; margin: 30px 0; }
+            </style>
+        </head>
+        <body>
+            <div class='center-svg'>
+                <img src="/logo.svg" alt="Logo" width="80" height="80" />
+            </div>
+            <h3>✅ Token received and saved. You can close this page.</h3>
+        </body>
+        </html>
+    )";
+    ESP32APserver.send(200, "text/html", html);
     Serial.println("Token received and saved.");
     Serial.println("Token: " + _token);
     Serial.println("User: " + _user);
@@ -163,6 +187,7 @@ void OOP_ESP32_AP_STA::_handleTokenUser() {
             <meta http-equiv="refresh" content="1">
             <style>
                 body { font-family: Arial, sans-serif; margin: 40px; }
+                .center-svg { display: flex; justify-content: center; margin: 30px 0; }
                 .info { background: #e8f5e8; padding: 20px; border-radius: 5px; }
                 button { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
                 .config-btn { background: #2196f3; color: white; }
@@ -170,6 +195,9 @@ void OOP_ESP32_AP_STA::_handleTokenUser() {
             </style>
         </head>
         <body>
+            <div class='center-svg'>
+                <img src="/logo.svg" alt="Logo" width="80" height="80" />
+            </div>
             <h2>Token and User Info</h2>
             <div class='info'>
                 <p><strong>Token:</strong> )" + _token + R"(</p>
