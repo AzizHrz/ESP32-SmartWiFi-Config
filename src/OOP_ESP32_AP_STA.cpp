@@ -58,29 +58,41 @@ void OOP_ESP32_AP_STA::_handleRoot() {
         <html>
         <head>
             <title>ESP32 WiFi Configuration</title>
+            <meta name='viewport' content='width=device-width, initial-scale=1'>
             <style>
-                body { font-family: Arial, sans-serif; margin: 40px; }
-                .center-svg { display: flex; justify-content: center; margin: 30px 0; }
-                form { background: #f0f0f0; padding: 20px; border-radius: 5px; }
-                input[type="text"], input[type="password"] { 
-                    width: 200px; padding: 8px; margin: 5px 0; 
+                body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f7fafd; color: #222; }
+                .header { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 16px 0 8px 0; text-align: center; }
+                .header img { height: 56px; }
+                .container { max-width: 400px; margin: 32px auto 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #0001; padding: 24px 18px 18px 18px; }
+                h2 { margin-top: 0; font-size: 1.5em; text-align: center; }
+                form { display: flex; flex-direction: column; gap: 12px; }
+                input[type="text"], input[type="password"] {
+                    padding: 10px; border: 1px solid #b0b0b0; border-radius: 5px; font-size: 1em;
                 }
-                input[type="submit"] { 
-                    background: #007bff; color: white; padding: 10px 20px; 
-                    border: none; border-radius: 3px; cursor: pointer; 
+                input[type="submit"] {
+                    background: #007bff; color: #fff; padding: 12px; border: none; border-radius: 5px; font-size: 1em; cursor: pointer; transition: background 0.2s;
+                }
+                input[type="submit"]:hover { background: #0056b3; }
+                .footer { text-align: center; color: #888; font-size: 0.95em; margin: 32px 0 12px 0; }
+                @media (max-width: 500px) {
+                    .container { margin: 16px 4px 0 4px; padding: 14px 4px 10px 4px; }
+                    .header img { height: 40px; }
                 }
             </style>
         </head>
         <body>
-            <div class='center-svg'>
-                <img src="/logo.svg" alt="Logo" width="80" height="80" />
+            <div class='header'>
+                <img src="/logo.svg" alt="Logo" />
             </div>
-            <h2>WiFi Configuration</h2>
-            <form action='/connect' method='GET'>
-                SSID: <input type='text' name='ssid' required><br>
-                Password: <input type='password' name='pass'><br>
-                <input type='submit' value='Connect'>
-            </form>
+            <div class='container'>
+                <h2>WiFi Configuration</h2>
+                <form action='/connect' method='GET'>
+                    <label>SSID:<input type='text' name='ssid' required></label>
+                    <label>Password:<input type='password' name='pass'></label>
+                    <input type='submit' value='Connect'>
+                </form>
+            </div>
+            <div class='footer'>powered by screenflex <a href="https://screenflex.pro" target="_blank" style="color:#007bff;text-decoration:none;">screenflex.pro</a></div>
         </body>
         </html>
     )";
@@ -103,16 +115,29 @@ void OOP_ESP32_AP_STA::_handleConnect() {
         <head>
             <meta http-equiv='refresh' content='2;url=/status'>
             <title>Connecting...</title>
+            <meta name='viewport' content='width=device-width, initial-scale=1'>
             <style>
-                .center-svg { display: flex; justify-content: center; margin: 30px 0; }
+                body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f7fafd; color: #222; }
+                .header { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 16px 0 8px 0; text-align: center; }
+                .header img { height: 56px; }
+                .container { max-width: 400px; margin: 32px auto 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #0001; padding: 24px 18px 18px 18px; text-align: center; }
+                h3 { margin-top: 0; font-size: 1.2em; }
+                .footer { text-align: center; color: #888; font-size: 0.95em; margin: 32px 0 12px 0; }
+                @media (max-width: 500px) {
+                    .container { margin: 16px 4px 0 4px; padding: 14px 4px 10px 4px; }
+                    .header img { height: 40px; }
+                }
             </style>
         </head>
         <body>
-            <div class='center-svg'>
-                <img src="/logo.svg" alt="Logo" width="80" height="80" />
+            <div class='header'>
+                <img src="/logo.svg" alt="Logo" />
             </div>
-            <h3>Connecting to <strong>)" + _sta_ssid + R"(</strong>...</h3>
-            <p style='text-align:center;'>Please wait...</p>
+            <div class='container'>
+                <h3>Connecting to <strong>)" + _sta_ssid + R"(</strong>...</h3>
+                <p>Please wait...</p>
+            </div>
+            <div class='footer'>powered by screenflex <a href="https://screenflex.pro" target="_blank" style="color:#007bff;text-decoration:none;">screenflex.pro</a></div>
         </body>
         </html>
     )";
@@ -124,27 +149,38 @@ void OOP_ESP32_AP_STA::_handleStatus() {
     _processWiFiConnection();
 
     String html = "<html><head>";
-    html += "<style>.center-svg { display: flex; justify-content: center; margin: 30px 0; }</style>";
+    html += "<meta name='viewport' content='width=device-width, initial-scale=1'>";
+    html += "<style>body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f7fafd; color: #222; } .header { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 16px 0 8px 0; text-align: center; } .header img { height: 56px; } .container { max-width: 400px; margin: 32px auto 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #0001; padding: 24px 18px 18px 18px; text-align: center; } h3 { margin-top: 0; font-size: 1.2em; } .footer { text-align: center; color: #888; font-size: 0.95em; margin: 32px 0 12px 0; } @media (max-width: 500px) { .container { margin: 16px 4px 0 4px; padding: 14px 4px 10px 4px; } .header img { height: 40px; } }</style>";
     if (_wifiState == CONNECTED) {
         html += "<meta http-equiv='refresh' content='3;url=/tokenUser'>";
         html += "</head><body>";
-        html += "<div class='center-svg'><img src='/logo.svg' alt='Logo' width='80' height='80' /></div>";
-        html += "<h3>✅ Connected to " + _sta_ssid + " successfully!</h3>";
+        html += "<div class='header'><img src='/logo.svg' alt='Logo' /></div>";
+        html += "<div class='container'>";
+        html += "<h3>Connected to " + _sta_ssid + " successfully!</h3>";
         html += "<p>Your ESP32 IP: " + WiFi.localIP().toString() + "</p>";
         html += "<p>Redirecting to token page...</p>";
+        html += "</div>";
     } 
     else if (_wifiState == FAILED) {
         html += "</head><body>";
-        html += "<div class='center-svg'><img src='/logo.svg' alt='Logo' width='80' height='80' /></div>";
-        html += "<h3>❌ Failed to connect. Try again.</h3>";
-        html += "<p><a href='/'>Go back</a></p>";
+        html += "<div class='header'><img src='/logo.svg' alt='Logo' /></div>";
+        html += "<div class='container'>";
+        html += "<h3 style='color:#d32f2f;'>Connection Failed</h3>";
+        html += "<p style='color:#555;'>Could not connect to the WiFi network. Please check your SSID and password, then try again.</p>";
+        html += "<form action='/' method='get' style='margin-top:18px;'>";
+        html += "<button type='submit' style='background:#d32f2f;color:#fff;padding:10px 24px;border:none;border-radius:5px;font-size:1em;cursor:pointer;'>Go Back</button>";
+        html += "</form>";
+        html += "</div>";
     } 
     else {
         html += "<meta http-equiv='refresh' content='2;url=/status'>";
         html += "</head><body>";
-        html += "<div class='center-svg'><img src='/logo.svg' alt='Logo' width='80' height='80' /></div>";
-        html += "<h3>⌛ Still trying to connect...</h3>";
+        html += "<div class='header'><img src='/logo.svg' alt='Logo' /></div>";
+        html += "<div class='container'>";
+        html += "<h3>Still trying to connect...</h3>";
+        html += "</div>";
     }
+    html += "<div class='footer'>powered by screenflex <a href='https://screenflex.pro' target='_blank' style='color:#007bff;text-decoration:none;'>screenflex.pro</a></div>";
     html += "</body></html>";
     ESP32APserver.send(200, "text/html", html);
 }
@@ -160,15 +196,28 @@ void OOP_ESP32_AP_STA::_handleDone() {
         <html>
         <head>
             <title>Done</title>
+            <meta name='viewport' content='width=device-width, initial-scale=1'>
             <style>
-                .center-svg { display: flex; justify-content: center; margin: 30px 0; }
+                body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f7fafd; color: #222; }
+                .header { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 16px 0 8px 0; text-align: center; }
+                .header img { height: 56px; }
+                .container { max-width: 400px; margin: 32px auto 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #0001; padding: 24px 18px 18px 18px; text-align: center; }
+                h3 { margin-top: 0; font-size: 1.2em; }
+                .footer { text-align: center; color: #888; font-size: 0.95em; margin: 32px 0 12px 0; }
+                @media (max-width: 500px) {
+                    .container { margin: 16px 4px 0 4px; padding: 14px 4px 10px 4px; }
+                    .header img { height: 40px; }
+                }
             </style>
         </head>
         <body>
-            <div class='center-svg'>
-                <img src="/logo.svg" alt="Logo" width="80" height="80" />
+            <div class='header'>
+                <img src="/logo.svg" alt="Logo" />
             </div>
-            <h3>✅ Token received and saved. You can close this page.</h3>
+            <div class='container'>
+                <h3>Token received and saved. You can close this page.</h3>
+            </div>
+            <div class='footer'>powered by screenflex <a href="https://screenflex.pro" target="_blank" style="color:#007bff;text-decoration:none;">screenflex.pro</a></div>
         </body>
         </html>
     )";
@@ -185,31 +234,43 @@ void OOP_ESP32_AP_STA::_handleTokenUser() {
         <head>
             <title>Token and User Info</title>
             <meta http-equiv="refresh" content="1">
+            <meta name='viewport' content='width=device-width, initial-scale=1'>
             <style>
-                body { font-family: Arial, sans-serif; margin: 40px; }
-                .center-svg { display: flex; justify-content: center; margin: 30px 0; }
-                .info { background: #e8f5e8; padding: 20px; border-radius: 5px; }
-                button { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+                body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f7fafd; color: #222; }
+                .header { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 16px 0 8px 0; text-align: center; }
+                .header img { height: 56px; }
+                .container { max-width: 400px; margin: 32px auto 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #0001; padding: 24px 18px 18px 18px; text-align: center; }
+                h2 { margin-top: 0; font-size: 1.5em; }
+                .info { background: #e8f5e8; padding: 20px; border-radius: 5px; margin-bottom: 18px; }
+                button { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; }
                 .config-btn { background: #2196f3; color: white; }
                 .done-btn { background: #4caf50; color: white; }
+                .footer { text-align: center; color: #888; font-size: 0.95em; margin: 32px 0 12px 0; }
+                @media (max-width: 500px) {
+                    .container { margin: 16px 4px 0 4px; padding: 14px 4px 10px 4px; }
+                    .header img { height: 40px; }
+                }
             </style>
         </head>
         <body>
-            <div class='center-svg'>
-                <img src="/logo.svg" alt="Logo" width="80" height="80" />
+            <div class='header'>
+                <img src="/logo.svg" alt="Logo" />
             </div>
-            <h2>Token and User Info</h2>
-            <div class='info'>
-                <p><strong>Token:</strong> )" + _token + R"(</p>
-                <p><strong>User:</strong> )" + _user + R"(</p>
+            <div class='container'>
+                <h2>Token and User Info</h2>
+                <div class='info'>
+                    <p><strong>Token:</strong> )" + _token + R"(</p>
+                    <p><strong>User:</strong> )" + _user + R"(</p>
+                </div>
+                <p>Setup Finished</p>
+                <form action="/" method="get">
+                    <button class="config-btn" type="submit">Configure Another Network</button>
+                </form>
+                <form action="/done" method="get">
+                    <button class="done-btn" type="submit">Done</button>
+                </form>
             </div>
-            <p>✅ Setup Finished</p>
-            <form action="/" method="get">
-                <button class="config-btn" type="submit">Configure Another Network</button>
-            </form>
-            <form action="/done" method="get">
-                <button class="done-btn" type="submit">Done</button>
-            </form>
+            <div class='footer'>powered by screenflex <a href="https://screenflex.pro" target="_blank" style="color:#007bff;text-decoration:none;">screenflex.pro</a></div>
         </body>
         </html>
     )";
